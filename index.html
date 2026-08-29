@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kapwa Connections — Personal Matchmaking, New Zealand</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --jade-50:#eef5f2;
+    --jade-100:#cfe4dc;
+    --jade-400:#3f8770;
+    --jade-600:#1f5c49;
+    --jade-800:#123a2e;
+    --jade-900:#0b241d;
+    --brass-400:#c99a4a;
+    --brass-600:#a87a2e;
+    --ivory:#f7f3ea;
+    --ink:#1c211f;
+    --ink-soft:#4b524e;
+    --line:rgba(18,58,46,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--ivory);
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    color:var(--jade-900);
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-600);
+    font-weight:600;
+  }
+
+  /* Nav */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(247,243,234,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;max-width:1080px;margin:0 auto;
+  }
+  .brand-mark{display:flex;align-items:center;gap:10px;}
+  .brand-mark svg{width:30px;height:30px;flex-shrink:0;}
+  .brand-mark .logo{font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--jade-900);line-height:1;}
+  .brand-mark .logo span{color:var(--brass-600);}
+  .hero-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+  .hero-brand svg{width:38px;height:38px;flex-shrink:0;}
+  .hero-brand .logo{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--ivory);}
+  .hero-brand .logo span{color:var(--brass-400);}
+  .navlinks{display:flex;gap:32px;font-size:14px;font-weight:500;}
+  .navlinks a:hover{color:var(--jade-600);}
+  .navcta{
+    background:var(--jade-800);color:var(--ivory);
+    padding:10px 20px;border-radius:2px;font-size:14px;font-weight:500;
+  }
+  .navcta:hover{background:var(--jade-900);}
+  .navtoggle{display:none;}
+
+  /* Hero */
+  .hero{
+    position:relative;padding:96px 24px 80px;
+    background:linear-gradient(180deg,var(--jade-900) 0%, var(--jade-800) 100%);
+    color:var(--ivory);overflow:hidden;
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .hero-thread{
+    position:absolute;top:0;right:-8%;width:60%;height:100%;opacity:0.5;z-index:1;
+  }
+  .hero h1{
+    color:var(--ivory);
+    font-size:clamp(36px,5.4vw,58px);
+    line-height:1.08;
+    max-width:15ch;
+    margin:20px 0 22px;
+  }
+  .hero h1 em{font-style:italic;color:var(--brass-400);}
+  .hero p.lede{
+    max-width:46ch;font-size:18px;color:rgba(247,243,234,0.82);margin-bottom:36px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--brass-400);color:var(--jade-900);
+    padding:14px 28px;font-weight:600;font-size:15px;border-radius:2px;
+  }
+  .btn-primary:hover{background:#dcae62;}
+  .btn-ghost{
+    border:1px solid rgba(247,243,234,0.4);
+    padding:14px 28px;font-weight:500;font-size:15px;border-radius:2px;color:var(--ivory);
+  }
+  .btn-ghost:hover{border-color:var(--ivory);}
+
+  .hero-stats{
+    display:flex;gap:48px;margin-top:64px;flex-wrap:wrap;
+    border-top:1px solid rgba(247,243,234,0.18);padding-top:28px;
+  }
+  .hero-stats div{min-width:120px;}
+  .hero-stats .num{font-family:'Fraunces',serif;font-size:30px;color:var(--brass-400);}
+  .hero-stats .lbl{font-size:13px;color:rgba(247,243,234,0.65);}
+
+  /* Section shared */
+  section{padding:80px 24px;}
+  .section-head{max-width:56ch;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,36px);margin-top:10px;}
+
+  /* Approach */
+  .approach{background:var(--ivory);}
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .step{background:var(--ivory);padding:36px 28px;}
+  .step .idx{
+    font-family:'Fraunces',serif;font-size:15px;color:var(--brass-600);
+    border:1px solid var(--brass-600);width:32px;height:32px;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;
+    margin-bottom:20px;
+  }
+  .step h3{font-size:19px;margin-bottom:10px;}
+  .step p{font-size:14.5px;color:var(--ink-soft);}
+
+  /* Bridge / signature section */
+  .bridge{
+    background:var(--jade-50);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .bridge-inner{display:flex;gap:56px;align-items:center;flex-wrap:wrap;}
+  .bridge-copy{flex:1 1 340px;}
+  .bridge-copy h2{font-size:clamp(24px,3vw,32px);margin:10px 0 16px;}
+  .bridge-copy p{color:var(--ink-soft);font-size:15.5px;max-width:48ch;}
+  .bridge-visual{flex:1 1 300px;display:flex;justify-content:center;}
+
+  /* Testimonial */
+  .testimonial{
+    background:var(--jade-900);color:var(--ivory);text-align:center;
+  }
+  .testimonial blockquote{
+    font-family:'Fraunces',serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);
+    max-width:38ch;margin:0 auto 20px;line-height:1.5;
+  }
+  .testimonial cite{font-style:normal;font-size:13px;color:rgba(247,243,234,0.7);letter-spacing:0.04em;}
+
+  /* Packages */
+  .packages{background:var(--ivory);}
+  .pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+  .pkg{
+    border:1px solid var(--line);padding:32px 28px;background:#fff;position:relative;
+  }
+  .pkg.featured{border:2px solid var(--brass-400);}
+  .pkg .tag{
+    position:absolute;top:-13px;left:28px;background:var(--brass-400);color:var(--jade-900);
+    font-size:11px;font-weight:600;letter-spacing:0.06em;padding:4px 10px;text-transform:uppercase;
+  }
+  .pkg h3{font-size:20px;margin-bottom:6px;}
+  .pkg .price{font-family:'Fraunces',serif;font-size:28px;color:var(--jade-800);margin-bottom:4px;}
+  .pkg .price-note{font-size:12.5px;color:var(--ink-soft);margin-bottom:18px;}
+  .pkg ul{list-style:none;font-size:14px;color:var(--ink-soft);}
+  .pkg li{padding:7px 0;border-top:1px solid var(--line);}
+  .pkg li:first-child{border-top:none;}
+
+  .pkg-pay{
+    display:block;text-align:center;margin-top:20px;padding:11px 0;
+    background:var(--jade-800);color:var(--ivory);font-size:14px;font-weight:600;border-radius:2px;
+  }
+  .pkg-pay:hover{background:var(--jade-900);}
+  .pkg.featured .pkg-pay{background:var(--brass-400);color:var(--jade-900);}
+  .pkg.featured .pkg-pay:hover{background:#dcae62;}
+
+  /* Signup form */
+  .signup{background:var(--jade-50);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .signup-form{background:#fff;border:1px solid var(--line);padding:36px 28px;max-width:640px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--jade-800);margin-bottom:6px;}
+  .field input[type="text"],.field input[type="email"],.field input[type="tel"],.field input[type="date"],.field input[type="number"],.field select{
+    width:100%;padding:11px 13px;border:1px solid var(--line);background:var(--ivory);
+    font-family:'Inter',sans-serif;font-size:14.5px;color:var(--ink);border-radius:2px;
+  }
+  .check-row{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:14px;color:var(--ink-soft);}
+  .check-row label{display:flex;align-items:center;gap:7px;font-weight:400;}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-soft);margin:24px 0 20px;}
+  .consent input{margin-top:3px;}
+  .form-submit{
+    background:var(--jade-800);color:var(--ivory);padding:14px 30px;font-weight:600;font-size:15px;
+    border-radius:2px;border:none;cursor:pointer;width:100%;
+  }
+  .form-submit:hover{background:var(--jade-900);}
+  .form-note{font-size:12.5px;color:var(--ink-soft);margin-top:14px;}
+  @media (max-width:600px){.field-row{grid-template-columns:1fr;}}
+  .cta-band{
+    background:var(--brass-400);color:var(--jade-900);text-align:center;padding:72px 24px;
+  }
+  .cta-band h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:16px;}
+  .cta-band p{max-width:44ch;margin:0 auto 28px;color:rgba(18,58,46,0.75);}
+  .cta-band .btn-primary{background:var(--jade-900);color:var(--ivory);}
+  .cta-band .btn-primary:hover{background:var(--jade-800);}
+
+  footer{background:var(--jade-900);color:rgba(247,243,234,0.6);padding:40px 24px;font-size:13px;}
+  .foot-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap;}
+  .foot-legal{max-width:1080px;margin:24px auto 0;padding-top:20px;border-top:1px solid rgba(247,243,234,0.14);font-size:12px;line-height:1.7;color:rgba(247,243,234,0.45);}
+
+  /* Age preference panel */
+  .age-panel{
+    background:#fff;border:1px solid var(--line);padding:32px 28px;margin-top:32px;
+  }
+  .age-panel h3{font-size:18px;margin-bottom:6px;}
+  .age-panel p{color:var(--ink-soft);font-size:14px;margin-bottom:22px;max-width:52ch;}
+  .pref-block{padding-top:26px;margin-top:26px;border-top:1px solid var(--line);}
+  .pref-block:first-of-type{padding-top:0;margin-top:0;border-top:none;}
+  .pref-label{font-size:13px;font-weight:600;color:var(--jade-800);margin-bottom:12px;letter-spacing:0.01em;}
+  .age-range-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .age-slider-group{flex:1 1 320px;position:relative;padding-top:8px;}
+  .age-slider-group input[type="range"]{
+    width:100%;accent-color:var(--jade-600);position:absolute;top:8px;pointer-events:none;
+    -webkit-appearance:none;appearance:none;background:transparent;height:4px;
+  }
+  .age-slider-group input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;pointer-events:auto;width:16px;height:16px;border-radius:50%;
+    background:var(--jade-700,var(--jade-600));border:2px solid var(--ivory);box-shadow:0 0 0 1px var(--jade-600);cursor:pointer;
+  }
+  .age-slider-group input[type="range"]::-moz-range-thumb{
+    pointer-events:auto;width:16px;height:16px;border-radius:50%;
+    background:var(--jade-600);border:2px solid var(--ivory);box-shadow:0 0 0 1px var(--jade-600);cursor:pointer;
+  }
+  .age-track{height:4px;background:var(--jade-100);position:relative;border-radius:2px;}
+  .age-track-fill{position:absolute;height:4px;background:var(--jade-600);border-radius:2px;}
+  .age-readout{
+    font-family:'Fraunces',serif;font-size:16px;color:var(--jade-800);
+    min-width:150px;text-align:right;
+  }
+  .age-note{font-size:12px;color:var(--ink-soft);margin-top:14px;}
+
+  .pref-select{
+    width:100%;max-width:360px;padding:11px 14px;border:1px solid var(--line);
+    background:var(--ivory);font-family:'Inter',sans-serif;font-size:14.5px;color:var(--ink);
+    border-radius:2px;
+  }
+  .chip-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .chip{
+    padding:8px 16px;border:1px solid var(--line);border-radius:999px;
+    font-size:13.5px;color:var(--ink-soft);background:var(--ivory);cursor:pointer;
+    user-select:none;transition:background 0.15s,border-color 0.15s,color 0.15s;
+  }
+  .chip.active{background:var(--jade-600);border-color:var(--jade-600);color:var(--ivory);}
+  .chip:hover{border-color:var(--jade-400);}
+
+  @media (max-width:760px){
+    .navlinks{display:none;}
+    .steps{grid-template-columns:1fr;}
+    .hero{padding:72px 20px 56px;}
+    section{padding:56px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand-mark">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapwa Connections mark">
+        <circle cx="16" cy="20" r="12" fill="none" stroke="#1f5c49" stroke-width="1.6"/>
+        <circle cx="24" cy="20" r="12" fill="none" stroke="#c99a4a" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="2" fill="#123a2e"/>
+      </svg>
+      <div class="logo">Kapwa <span>Connections</span></div>
+    </div>
+    <div class="navlinks">
+      <a href="#approach">Approach</a>
+      <a href="#bridge">Why Kapwa</a>
+      <a href="#packages">Packages</a>
+    </div>
+    <a href="#signup" class="navcta">Sign up & pay</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="hero-thread" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M -20 60 C 150 60, 120 240, 280 240 S 420 420, 420 460" stroke="#c99a4a" stroke-width="1.4" fill="none" opacity="0.55"/>
+    <path d="M -20 140 C 130 140, 160 300, 320 300 S 440 460, 440 500" stroke="#f7f3ea" stroke-width="1" fill="none" opacity="0.25"/>
+    <circle cx="280" cy="240" r="4" fill="#c99a4a"/>
+    <circle cx="-20" cy="60" r="4" fill="#f7f3ea" opacity="0.6"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero-brand">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapwa Connections mark">
+        <circle cx="16" cy="20" r="12" fill="none" stroke="#f7f3ea" stroke-width="1.4" opacity="0.85"/>
+        <circle cx="24" cy="20" r="12" fill="none" stroke="#c99a4a" stroke-width="1.4"/>
+        <circle cx="20" cy="20" r="2" fill="#c99a4a"/>
+      </svg>
+      <div class="logo">Kapwa <span>Connections</span></div>
+    </div>
+    <p class="eyebrow" style="color:var(--brass-400)">Online matching & one-on-one matchmaking · New Zealand</p>
+    <h1>Two worlds,<br><em>one considered</em> introduction.</h1>
+    <p class="lede">Kapwa Connections helps New Zealand-based singles meet a real match — browse verified profiles yourself, or let a dedicated matchmaker do the searching for you.</p>
+    <div class="hero-actions">
+      <a href="#signup" class="btn-primary">Sign up & pay to begin</a>
+      <a href="#approach" class="btn-ghost">See how it works</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num">100%</div><div class="lbl">Personally matched</div></div>
+      <div><div class="num">1:1</div><div class="lbl">Dedicated matchmaker</div></div>
+      <div><div class="num">NZ</div><div class="lbl">Locally based & verified</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Two ways to work with us</p>
+      <h2>Browse and connect yourself, or let a matchmaker do the searching for you.</h2>
+      <p style="margin-top:14px;color:var(--ink-soft);font-size:15.5px;max-width:52ch;">Every member is identity-verified either way. Choose the level of involvement that suits you — and move between tiers any time.</p>
+    </div>
+    <div class="steps" style="grid-template-columns:1fr 1fr;margin-bottom:56px;">
+      <div class="step">
+        <div class="idx">1</div>
+        <h3>Online matching</h3>
+        <p>Create a verified profile, browse curated suggestions based on your preferences, and message matches directly. Self-guided, lower cost, full control over who you connect with.</p>
+      </div>
+      <div class="step">
+        <div class="idx">2</div>
+        <h3>One-on-one matchmaking</h3>
+        <p>A dedicated matchmaker interviews you, hand-selects every introduction, and supports you through the process. Higher-touch, for people who'd rather not search alone.</p>
+      </div>
+    </div>
+
+    <div class="age-panel">
+      <h3>Browse matches on your terms</h3>
+      <p>Every profile lets you set your own preferences — age range, location, and shared interests — and we only ever surface introductions that fit them.</p>
+
+      <div class="pref-block">
+        <div class="pref-label">Age range</div>
+        <div class="age-range-row">
+          <div class="age-slider-group">
+            <div class="age-track">
+              <div class="age-track-fill" id="ageFill"></div>
+            </div>
+            <input type="range" id="ageMin" min="18" max="75" value="30" step="1" aria-label="Minimum age">
+            <input type="range" id="ageMax" min="18" max="75" value="42" step="1" aria-label="Maximum age">
+          </div>
+          <div class="age-readout"><span id="ageMinLabel">30</span>–<span id="ageMaxLabel">42</span> years</div>
+        </div>
+        <p class="age-note">All members must be 18 or older. Age is self-declared and verified as part of identity checks.</p>
+      </div>
+
+      <div class="pref-block">
+        <div class="pref-label">Location</div>
+        <select class="pref-select" aria-label="Preferred location">
+          <option>Auckland</option>
+          <option>Wellington</option>
+          <option>Christchurch</option>
+          <option>Hamilton</option>
+          <option>Tauranga</option>
+          <option>Dunedin</option>
+          <option>Anywhere in New Zealand</option>
+        </select>
+        <p class="age-note">Matches are shown within your chosen city or region first — widen this any time.</p>
+      </div>
+
+      <div class="pref-block">
+        <div class="pref-label">Interests & likes</div>
+        <div class="chip-row" id="interestChips">
+          <span class="chip active">Outdoors & hiking</span>
+          <span class="chip">Food & cooking</span>
+          <span class="chip">Travel</span>
+          <span class="chip active">Fitness</span>
+          <span class="chip">Music & gigs</span>
+          <span class="chip">Reading</span>
+          <span class="chip">Faith & community</span>
+          <span class="chip">Family-oriented</span>
+        </div>
+        <p class="age-note">Select what matters to you — matchmakers and the online algorithm both weigh shared interests when suggesting introductions.</p>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:56px;">
+      <p class="eyebrow">The one-on-one process</p>
+      <h2>Matchmaking done properly takes time — and a person who's paying attention.</h2>
+    </div>
+    <div class="steps" style="grid-template-columns:repeat(2,1fr);">
+      <div class="step">
+        <div class="idx">1</div>
+        <h3>Sign & pay</h3>
+        <p>Review and sign the membership agreement and complete payment. No consultation or matching begins until this is done.</p>
+      </div>
+      <div class="step">
+        <div class="idx">2</div>
+        <h3>Consultation & vetting</h3>
+        <p>A real conversation about who you are, what you're looking for, and your non-negotiables — followed by identity and background verification.</p>
+      </div>
+      <div class="step">
+        <div class="idx">3</div>
+        <h3>Curated introductions</h3>
+        <p>Your matchmaker selects introductions personally, based on compatibility — not a swipe queue. You'll always know why you were matched.</p>
+      </div>
+      <div class="step">
+        <div class="idx">4</div>
+        <h3>Support along the way</h3>
+        <p>Feedback sessions after each introduction, honest coaching, and adjustments to the search as you learn more about what works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bridge" id="bridge">
+  <div class="wrap bridge-inner">
+    <div class="bridge-copy">
+      <p class="eyebrow">Why Kapwa</p>
+      <h2>Kapwa means shared identity — the idea that your wellbeing and mine are connected.</h2>
+      <p>We work closely with New Zealand's Asian communities and the wider dating population, understanding the cultural context, family expectations, and values that shape what a good match looks like — without reducing anyone to a stereotype. Every client, of any background or gender, gets the same rigorous vetting and the same personal attention.</p>
+      <p style="margin-top:16px;">All clients matched through Kapwa Connections are New Zealand residents or citizens — we don't broker introductions from overseas.</p>
+    </div>
+    <div class="bridge-visual">
+      <svg width="280" height="280" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line illustration of a man and a woman connected by a thread, symbolising a considered introduction">
+        <path d="M 95 150 C 130 120, 150 120, 185 150" stroke="#c99a4a" stroke-width="1.5" fill="none" opacity="0.75"/>
+        <circle cx="140" cy="133" r="3.5" fill="#c99a4a"/>
+        <circle cx="90" cy="95" r="27" fill="none" stroke="#1f5c49" stroke-width="1.6"/>
+        <path d="M 50 212 C 50 165, 65 148, 90 148 C 115 148, 130 165, 130 212" fill="none" stroke="#1f5c49" stroke-width="1.6"/>
+        <circle cx="190" cy="95" r="27" fill="none" stroke="#a87a2e" stroke-width="1.6"/>
+        <path d="M 150 212 C 150 165, 163 148, 190 148 C 217 148, 230 165, 230 212" fill="none" stroke="#a87a2e" stroke-width="1.6"/>
+        <path d="M 163 76 C 160 99, 163 118, 172 129" fill="none" stroke="#a87a2e" stroke-width="1.4" opacity="0.85"/>
+        <path d="M 217 76 C 220 99, 217 118, 208 129" fill="none" stroke="#a87a2e" stroke-width="1.4" opacity="0.85"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="wrap">
+    <svg width="240" height="140" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto 28px;" role="img" aria-label="Line illustration of a couple sharing a table on a first date">
+      <ellipse cx="150" cy="138" rx="72" ry="10" fill="none" stroke="#c99a4a" stroke-width="1.3" opacity="0.8"/>
+      <circle cx="128" cy="132" r="7" fill="none" stroke="#c99a4a" stroke-width="1.1"/>
+      <circle cx="172" cy="132" r="7" fill="none" stroke="#c99a4a" stroke-width="1.1"/>
+      <circle cx="95" cy="55" r="16" fill="none" stroke="#f7f3ea" stroke-width="1.3"/>
+      <path d="M 68 128 C 68 90, 78 78, 95 78 C 112 78, 122 90, 122 128" fill="none" stroke="#f7f3ea" stroke-width="1.3"/>
+      <circle cx="205" cy="55" r="16" fill="none" stroke="#f7f3ea" stroke-width="1.3"/>
+      <path d="M 178 128 C 178 90, 188 78, 205 78 C 222 78, 232 90, 232 128" fill="none" stroke="#f7f3ea" stroke-width="1.3"/>
+      <path d="M 188 63 C 185 82, 188 96, 196 105" fill="none" stroke="#f7f3ea" stroke-width="1.1" opacity="0.85"/>
+      <path d="M 222 63 C 225 82, 222 96, 214 105" fill="none" stroke="#f7f3ea" stroke-width="1.1" opacity="0.85"/>
+    </svg>
+    <blockquote>"It felt like working with someone who actually listened — not a form. Three months in, I finally understood why my past matches never worked."</blockquote>
+    <cite>— Client, Auckland</cite>
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Packages</p>
+      <h2>Choose the level of support that fits your search.</h2>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg">
+        <h3>Online membership</h3>
+        <div class="price">NZ$99<span style="font-size:15px;">/wk</span></div>
+        <div class="price-note">No lock-in contract · cancel any time</div>
+        <ul>
+          <li>Verified profile & photo ID check</li>
+          <li>Browse matches by age, location & interests</li>
+          <li>Direct messaging with matches</li>
+        </ul>
+        <a href="#signup" class="pkg-pay" onclick="selectPlan('online')">Sign up & pay</a>
+      </div>
+      <div class="pkg">
+        <h3>Introduction</h3>
+        <div class="price">NZ$2,999</div>
+        <div class="price-note">One-time fee · 6-month search window</div>
+        <ul>
+          <li>Consultation & vetting</li>
+          <li>3 curated introductions matched to your preferences</li>
+          <li>Feedback after each match</li>
+        </ul>
+        <a href="#signup" class="pkg-pay" onclick="selectPlan('introduction')">Sign up & pay</a>
+      </div>
+      <div class="pkg featured">
+        <span class="tag">Most chosen</span>
+        <h3>Signature</h3>
+        <div class="price">NZ$5,999</div>
+        <div class="price-note">One-time fee · 12-month search window</div>
+        <ul>
+          <li>Everything in Introduction</li>
+          <li>6 curated introductions over 12 months</li>
+          <li>Ongoing relationship coaching</li>
+          <li>Priority matchmaker access</li>
+        </ul>
+        <a href="#signup" class="pkg-pay" onclick="selectPlan('signature')">Sign up & pay</a>
+      </div>
+      <div class="pkg">
+        <h3>Concierge</h3>
+        <div class="price">From NZ$12,000</div>
+        <div class="price-note">Final pricing confirmed at consultation</div>
+        <ul>
+          <li>Fully bespoke search</li>
+          <li>Unlimited introductions, 12 months</li>
+          <li>Dedicated senior matchmaker</li>
+        </ul>
+        <a href="#signup" class="pkg-pay" onclick="selectPlan('concierge')">Enquire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Sign up</p>
+      <h2>Tell us about you, then complete payment.</h2>
+      <p style="margin-top:14px;color:var(--ink-soft);font-size:15.5px;max-width:52ch;">Your details go straight to our team. For Introduction, Signature, and Concierge, we'll confirm your consultation time before your first payment is charged.</p>
+    </div>
+    <form class="signup-form" action="https://formsubmit.co/kapwaconnection.nz@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Kapwa Connections signup">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <div class="field-row">
+        <div class="field">
+          <label for="fname">Full name</label>
+          <input type="text" id="fname" name="Full name" required>
+        </div>
+        <div class="field">
+          <label for="fdob">Date of birth</label>
+          <input type="date" id="fdob" name="Date of birth" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="femail">Email</label>
+          <input type="email" id="femail" name="Email" required>
+        </div>
+        <div class="field">
+          <label for="fphone">Phone</label>
+          <input type="tel" id="fphone" name="Phone" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fplan">Package</label>
+        <select id="fplan" name="Package" required>
+          <option value="">Select a package</option>
+          <option value="Online membership — NZ$99/wk">Online membership — NZ$99/wk</option>
+          <option value="Introduction — NZ$2,999">Introduction — NZ$2,999</option>
+          <option value="Signature — NZ$5,999">Signature — NZ$5,999</option>
+          <option value="Concierge — from NZ$12,000">Concierge — from NZ$12,000</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="fagemin">Preferred match age — from</label>
+          <input type="number" id="fagemin" name="Preferred age from" min="18" max="99" value="30" required>
+        </div>
+        <div class="field">
+          <label for="fagemax">Preferred match age — to</label>
+          <input type="number" id="fagemax" name="Preferred age to" min="18" max="99" value="42" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="floc">Preferred location</label>
+        <select id="floc" name="Preferred location">
+          <option>Auckland</option>
+          <option>Wellington</option>
+          <option>Christchurch</option>
+          <option>Hamilton</option>
+          <option>Tauranga</option>
+          <option>Dunedin</option>
+          <option>Anywhere in New Zealand</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Interests & likes</label>
+        <div class="check-row">
+          <label><input type="checkbox" name="Interests" value="Outdoors & hiking">Outdoors & hiking</label>
+          <label><input type="checkbox" name="Interests" value="Food & cooking">Food & cooking</label>
+          <label><input type="checkbox" name="Interests" value="Travel">Travel</label>
+          <label><input type="checkbox" name="Interests" value="Fitness">Fitness</label>
+          <label><input type="checkbox" name="Interests" value="Music & gigs">Music & gigs</label>
+          <label><input type="checkbox" name="Interests" value="Reading">Reading</label>
+          <label><input type="checkbox" name="Interests" value="Faith & community">Faith & community</label>
+          <label><input type="checkbox" name="Interests" value="Family-oriented">Family-oriented</label>
+        </div>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" required>
+        <span>I confirm I am 18 or older and a New Zealand resident or citizen, and I agree to the <a href="terms.html">Terms of Service</a>, <a href="membership-agreement.html">Membership Agreement</a>, and <a href="privacy.html">Privacy Policy</a>.</span>
+      </label>
+
+      <button type="submit" class="form-submit">Submit & continue to payment</button>
+      <p class="form-note">After submitting, we'll email you a secure payment link for the package you selected within one business day. Online members can also pay immediately from the Packages section above.</p>
+    </form>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <h2>Ready for an introduction that's actually considered?</h2>
+    <p>Sign your membership agreement and complete payment to get started — your consultation is booked right after.</p>
+    <a href="mailto:kapwaconnection.nz@gmail.com" class="btn-primary">Sign up & pay</a>
+    <p style="font-size:12.5px;margin-top:22px;color:rgba(18,58,46,0.65);">Open to all clients 18+ regardless of background, gender, or orientation. Full terms are set out in the Membership Agreement before any payment is taken.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>Kapwa Connections · New Zealand</div>
+    <div class="foot-links">
+      <a href="terms.html">Terms of service</a>
+      <a href="membership-agreement.html">Membership agreement</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="mailto:kapwaconnection.nz@gmail.com">kapwaconnection.nz@gmail.com</a>
+    </div>
+  </div>
+  <div class="foot-legal wrap">
+    Kapwa Connections is a New Zealand-based introduction and matchmaking service open to clients aged 18 and over who are New Zealand residents or citizens. Membership does not guarantee a specific number of matches, dates, or an outcome — see the Membership Agreement for full terms, cancellation, and refund conditions. Personal information is collected and handled in accordance with the Privacy Act 2020 and our Privacy Policy. Kapwa Connections does not discriminate on the basis of race, religion, disability, or any characteristic protected under the Human Rights Act 1993; age-range preferences are a personal matching criterion set by each client, not a service eligibility bar.
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var minEl = document.getElementById('ageMin');
+    var maxEl = document.getElementById('ageMax');
+    var minLabel = document.getElementById('ageMinLabel');
+    var maxLabel = document.getElementById('ageMaxLabel');
+    var fill = document.getElementById('ageFill');
+    if(!minEl || !maxEl) return;
+    function update(){
+      var lo = parseInt(minEl.value, 10);
+      var hi = parseInt(maxEl.value, 10);
+      if(lo > hi - 1){ lo = hi - 1; minEl.value = lo; }
+      var range = parseInt(minEl.max, 10) - parseInt(minEl.min, 10);
+      var loPct = ((lo - minEl.min) / range) * 100;
+      var hiPct = ((hi - minEl.min) / range) * 100;
+      fill.style.left = loPct + '%';
+      fill.style.width = (hiPct - loPct) + '%';
+      minLabel.textContent = lo;
+      maxLabel.textContent = hi;
+    }
+    minEl.addEventListener('input', update);
+    maxEl.addEventListener('input', update);
+    update();
+
+    var chips = document.querySelectorAll('#interestChips .chip');
+    chips.forEach(function(chip){
+      chip.addEventListener('click', function(){
+        chip.classList.toggle('active');
+      });
+    });
+
+    window.selectPlan = function(plan){
+      var map = {
+        online: 'Online membership — NZ$99/wk',
+        introduction: 'Introduction — NZ$2,999',
+        signature: 'Signature — NZ$5,999',
+        concierge: 'Concierge — from NZ$12,000'
+      };
+      var sel = document.getElementById('fplan');
+      if(sel && map[plan]) sel.value = map[plan];
+    };
+  })();
+</script>
+
+</body>
+</html>
